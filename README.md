@@ -1,5 +1,7 @@
 # aedes-breeding-detection
 
+[![testes](https://github.com/FialhoTKL/aedes-breeding-detection/actions/workflows/tests.yml/badge.svg)](https://github.com/FialhoTKL/aedes-breeding-detection/actions/workflows/tests.yml)
+
 Detecção de **potenciais** criadouros do *Aedes aegypti* em ortomosaicos de drone com YOLO.
 Projeto final do Future Tech Leaders Brasil — Space Tech Bootcamp 2026.
 Autor: Rafael de Campos Fialho.
@@ -20,6 +22,8 @@ ativas, em `configs/classes.yaml`), em tiles de 1024 px a 5 cm/pixel.
 
 Por classe em Indiana: piscina 0,79 e caixa d'água 0,82 de mAP@50. Velocidade: ~24 s/km² numa RTX 4060 Ti
 (FP16) e ~150 s/km² em CPU com 2 threads. Métricas completas em `configs/model_metrics.csv`.
+
+Página do projeto, com o mapa de ocorrências de exemplo: <https://fialhotkl.github.io/aedes-breeding-detection/>.
 
 No Hugging Face: [modelo](https://huggingface.co/FialhoTKL/aedes-breeding-yolo26s) (pesos e model card) e [dataset](https://huggingface.co/datasets/FialhoTKL/aedes-breeding-tiles) (1.175 tiles rotulados, CC BY-NC 4.0). A demo roda localmente: `python app/app.py`.
 
@@ -101,6 +105,8 @@ data/         classes.txt, metadata.csv e splits/ (versionados); raw/, resampled
 src/aedes/    código do pacote
 tests/        testes (pytest)
 app/          demo Gradio (local)
+site/         página do GitHub Pages (mapa e relatório de exemplo)
+.github/      integração contínua (testes) e publicação da página
 outputs/      resultados de execução (não versionado)
 ```
 
