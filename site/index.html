@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenciais criadouros do Aedes aegypti em ortomosaicos de drone</title>
+<meta name="description" content="Detecção de potenciais criadouros do Aedes aegypti em ortomosaicos de drone com YOLO, com detecções georreferenciadas e mapa de ocorrências.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #2b2551; --muted: #5a5670; --line: #e3e0ee; --tint: #f1eefd;
+    --accent: #4617de; --accent-fg: #ffffff; --warn-bg: #fff4e0; --warn-line: #e0a800; --code: #f4f3f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15132a; --fg: #ecebf5; --muted: #b3afc9; --line: #2e2a4a; --tint: #1f1b3d;
+            --accent: #8f74ff; --accent-fg: #15132a; --warn-bg: #2e2614; --warn-line: #c99a1b; --code: #1f1b3d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 48px 0 24px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.35rem; margin: 40px 0 12px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn-line); padding: 10px 14px; border-radius: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+  .links a { text-decoration: none; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line);
+             color: var(--fg); background: var(--tint); font-weight: 600; font-size: .95rem; }
+  .links a.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  main, .table, pre { min-width: 0; }
+  td { overflow-wrap: anywhere; }
+  .stat { background: var(--tint); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 1.9rem; color: var(--accent); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: .92rem; }
+  ol.flow { padding-left: 20px; }
+  ol.flow li { margin-bottom: 6px; }
+  .table { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.mean td { font-weight: 700; }
+  .map { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 10px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="muted">Future Tech Leaders Brasil · Space Tech Bootcamp 2026 · Rafael de Campos Fialho</p>
+  <h1>Potenciais criadouros do <i>Aedes aegypti</i> em ortomosaicos de drone</h1>
+  <p>Um algoritmo que recebe um ortomosaico GeoTIFF, detecta <b>piscinas</b> e <b>caixas d'água ou tambores
+  abertos</b> com YOLO e devolve as detecções georreferenciadas, um relatório e um <b>mapa de ocorrências</b>
+  agregado em hexágonos de 100 m.</p>
+  <p class="note">O modelo indica <b>potenciais</b> criadouros visíveis na imagem aérea. Não indica presença de
+  larvas nem substitui a vistoria em campo.</p>
+  <nav class="links" aria-label="Links do projeto">
+    <a class="primary" href="https://github.com/FialhoTKL/aedes-breeding-detection">Código no GitHub</a>
+    <a href="https://huggingface.co/FialhoTKL/aedes-breeding-yolo26s">Modelo (Hugging Face)</a>
+    <a href="https://huggingface.co/datasets/FialhoTKL/aedes-breeding-tiles">Dataset (Hugging Face)</a>
+    <a href="exemplo/relatorio.html">Relatório de exemplo</a>
+  </nav>
+</header>
+
+<h2>Por quê</h2>
+<p>Em 2024 o Brasil teve a maior epidemia de dengue da série histórica, com mais de 6,5 milhões de casos
+prováveis (Ministério da Saúde). Eliminar criadouros depende de vistoria casa a casa, que é lenta. Drones já
+mapeiam bairros inteiros a poucos centímetros por pixel; este projeto transforma essas imagens em onde agir.</p>
+
+<h2>Como funciona</h2>
+<ol class="flow">
+  <li><b>Entrada:</b> ortomosaico GeoTIFF em qualquer resolução e sistema de coordenadas.</li>
+  <li><b>Janelas:</b> leitura por janelas de 1024 px a 5 cm/pixel, com 20% de sobreposição, sem carregar a imagem inteira.</li>
+  <li><b>Detecção:</b> YOLO26s em lotes na GPU (FP16) ou na CPU; modo SAHI opcional para objetos pequenos.</li>
+  <li><b>Fusão:</b> o mesmo objeto visto por janelas vizinhas vira uma detecção só.</li>
+  <li><b>Georreferência:</b> coordenadas em WGS84 e área de cada objeto em m².</li>
+  <li><b>Saídas:</b> GeoJSON e CSV para SIG, relatório em português e mapa de ocorrências agregado.</li>
+</ol>
+
+<h2>Resultados</h2>
+<div class="stats">
+  <div class="stat"><b>0,80</b><span>mAP@50 em Indiana (SP), cidade nunca usada no treino</span></div>
+  <div class="stat"><b>0,84</b><span>mAP@50 em blocos espaciais fora do treino</span></div>
+  <div class="stat"><b>~24 s/km²</b><span>numa GPU RTX 4060 Ti; cerca de 150 s/km² em CPU</span></div>
+  <div class="stat"><b>1.175</b><span>tiles rotulados publicados, de 9 localidades no Brasil e no Nepal</span></div>
+</div>
+<div class="table">
+<table>
+  <caption class="muted" style="text-align:left;padding:12px 0 6px">Métricas por classe (só as classes do modelo)</caption>
+  <thead><tr><th>Conjunto</th><th>Classe</th><th class="n">Objetos</th><th class="n">Precisão</th><th class="n">Recall</th><th class="n">mAP@50</th></tr></thead>
+  <tbody>
+    <tr><td>Fora do treino (423 tiles)</td><td>piscina</td><td class="n">58</td><td class="n">0,87</td><td class="n">0,86</td><td class="n">0,91</td></tr>
+    <tr><td></td><td>caixa d'água ou tambor</td><td class="n">226</td><td class="n">0,74</td><td class="n">0,77</td><td class="n">0,78</td></tr>
+    <tr class="mean"><td></td><td>média</td><td class="n">284</td><td class="n">0,81</td><td class="n">0,82</td><td class="n">0,84</td></tr>
+    <tr><td>Teste em Indiana (300 tiles)</td><td>piscina</td><td class="n">39</td><td class="n">0,86</td><td class="n">0,72</td><td class="n">0,79</td></tr>
+    <tr><td></td><td>caixa d'água ou tambor</td><td class="n">76</td><td class="n">0,71</td><td class="n">0,79</td><td class="n">0,82</td></tr>
+    <tr class="mean"><td></td><td>média</td><td class="n">115</td><td class="n">0,79</td><td class="n">0,75</td><td class="n">0,80</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Mapa de ocorrências: exemplo</h2>
+<p>Barreiras (BA), 2,0 km² de ortomosaico próprio: 285 potenciais criadouros (222 caixas d'água e 63 piscinas),
+processados em 57 s. As detecções são contadas por hexágono de 100 m; o mapa público não mostra imóveis
+individuais. <a href="exemplo/mapa_ocorrencias.html">Abrir em tela cheia</a> ·
+<a href="exemplo/ocorrencias_agregadas.geojson">baixar o GeoJSON agregado</a>.</p>
+<iframe class="map" src="exemplo/mapa_ocorrencias.html" title="Mapa de ocorrências de Barreiras (BA)" loading="lazy"></iframe>
+
+<h2>Usar</h2>
+<pre><code>git clone https://github.com/FialhoTKL/aedes-breeding-detection
+cd aedes-breeding-detection
+pip install -r requirements.txt &amp;&amp; pip install -e .
+# baixe best.pt do Hugging Face para weights/
+python -m aedes.inference --input ortomosaico.tif --out outputs/    # --device cpu sem GPU
+python -m aedes.report --run outputs/ortomosaico                    # mapa de ocorrências e relatório
+python app/app.py                                                   # demo Gradio local</code></pre>
+
+<h2>Dados e licenças</h2>
+<p>Ortofotos próprias (Barreiras, Álvares Machado e Presidente Prudente) e do
+<a href="https://openaerialmap.org">OpenAerialMap</a> (Lapig/UFG, Iron Drones, André Ayres Martinez,
+Paulo Rafael Alves, 99GEO Tecnologia e Geo Service Nepal), com a atribuição completa no
+<a href="https://huggingface.co/datasets/FialhoTKL/aedes-breeding-tiles">card do dataset</a>. Código e pesos sob
+AGPL-3.0; dataset sob CC BY-NC 4.0, porque uma das ortofotos é de uso não comercial.</p>
+
+<footer>
+  Projeto final do Future Tech Leaders Brasil (Space Tech Bootcamp 2026) · Rafael de Campos Fialho ·
+  <a href="https://github.com/FialhoTKL/aedes-breeding-detection">github.com/FialhoTKL/aedes-breeding-detection</a>
+</footer>
+</main>
+</body>
+</html>

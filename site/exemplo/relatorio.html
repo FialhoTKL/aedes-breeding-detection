@@ -1,0 +1,211 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de potenciais criadouros — orto_area_01_mkm</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:1.5em} h2{font-size:1.15em;margin-top:1.8em;border-bottom:1px solid #ddd}
+table.t,table.i{border-collapse:collapse;margin:8px 0} .t th,.t td,.i th,.i td{padding:4px 10px;
+border-bottom:1px solid #eee;text-align:left} .t td{text-align:right} .t td:first-child{text-align:left}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px}</style></head><body>
+<h1>Relatório de potenciais criadouros do <i>Aedes aegypti</i></h1>
+<p class="note">O modelo indica <b>potenciais</b> criadouros do <i>Aedes aegypti</i> visíveis na imagem aérea; não indica presença de larvas nem substitui a vistoria de campo.</p>
+<h2>Dados da execução</h2><table class="i"><tr><th>Ortomosaico</th><td>orto_area_01_mkm.tif</td></tr><tr><th>Área mapeada</th><td>2,003 km² (200,3 ha)</td></tr><tr><th>Processado em</th><td>30/11/2026 23:16</td></tr><tr><th>Modelo</th><td>best.pt</td></tr><tr><th>Limiar de confiança</th><td>0,3</td></tr><tr><th>SAHI</th><td>não</td></tr><tr><th>GSD de processamento</th><td>5 cm/pixel</td></tr><tr><th>Tempo de processamento</th><td>57,2 s</td></tr><tr><th>Unidades de agregação (hexágono)</th><td>107 na área mapeada, 61 com ocorrência</td></tr></table>
+<h2>Ocorrências por classe</h2><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>classe</th>
+      <th>ocorrências</th>
+      <th>percentual</th>
+      <th>por km²</th>
+      <th>área mediana (m²)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>piscina</td>
+      <td>63</td>
+      <td>22,1</td>
+      <td>31,5</td>
+      <td>31,9</td>
+    </tr>
+    <tr>
+      <td>caixa d'água ou tambor</td>
+      <td>222</td>
+      <td>77,9</td>
+      <td>110,8</td>
+      <td>2,4</td>
+    </tr>
+    <tr>
+      <td>total</td>
+      <td>285</td>
+      <td>100</td>
+      <td>142,3</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Agregação por hexágono</h2>
+<p>As ocorrências são contadas por hexágonos regulares de 100 m de lado (2,6 ha cada, sem camada de quadras); imóveis individuais não são identificados.
+O <a href="mapa_ocorrencias.html">mapa de ocorrências</a> mostra todas as unidades da área mapeada,
+inclusive as sem ocorrência.</p>
+<p>Hexágonos com mais potenciais criadouros:</p><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>hexágono</th>
+      <th>total</th>
+      <th>por ha</th>
+      <th>piscina</th>
+      <th>caixa d'água ou tambor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>H0061</td>
+      <td>16</td>
+      <td>6,16</td>
+      <td>3</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>H0082</td>
+      <td>16</td>
+      <td>6,16</td>
+      <td>1</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>H0051</td>
+      <td>13</td>
+      <td>5</td>
+      <td>8</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>H0055</td>
+      <td>11</td>
+      <td>4,23</td>
+      <td>3</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>H0062</td>
+      <td>11</td>
+      <td>4,23</td>
+      <td>6</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>H0088</td>
+      <td>10</td>
+      <td>3,85</td>
+      <td>2</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>H0094</td>
+      <td>10</td>
+      <td>3,85</td>
+      <td>0</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>H0032</td>
+      <td>9</td>
+      <td>3,77</td>
+      <td>0</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>H0039</td>
+      <td>9</td>
+      <td>3,46</td>
+      <td>2</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>H0054</td>
+      <td>9</td>
+      <td>3,46</td>
+      <td>4</td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Desempenho do modelo</h2><p>Métricas em imagens que o modelo não viu no treino, só nas classes deste relatório: blocos espaciais das cidades de treino sem nenhum tile de treino e a cidade de teste, avaliada uma única vez. O recall indica a fração dos objetos anotados que o modelo encontra.</p><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>conjunto</th>
+      <th>classe</th>
+      <th>objetos</th>
+      <th>precisão</th>
+      <th>recall</th>
+      <th>F1</th>
+      <th>mAP@50</th>
+      <th>mAP@50-95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>fora do treino (cidades de treino)</td>
+      <td>piscina</td>
+      <td>58</td>
+      <td>0,87</td>
+      <td>0,86</td>
+      <td>0,87</td>
+      <td>0,91</td>
+      <td>0,76</td>
+    </tr>
+    <tr>
+      <td>fora do treino (cidades de treino)</td>
+      <td>caixa d'água ou tambor</td>
+      <td>226</td>
+      <td>0,74</td>
+      <td>0,77</td>
+      <td>0,76</td>
+      <td>0,78</td>
+      <td>0,53</td>
+    </tr>
+    <tr>
+      <td>fora do treino (cidades de treino)</td>
+      <td>média</td>
+      <td>284</td>
+      <td>0,81</td>
+      <td>0,82</td>
+      <td>0,81</td>
+      <td>0,84</td>
+      <td>0,65</td>
+    </tr>
+    <tr>
+      <td>teste em Indiana (SP)</td>
+      <td>piscina</td>
+      <td>39</td>
+      <td>0,86</td>
+      <td>0,72</td>
+      <td>0,78</td>
+      <td>0,79</td>
+      <td>0,60</td>
+    </tr>
+    <tr>
+      <td>teste em Indiana (SP)</td>
+      <td>caixa d'água ou tambor</td>
+      <td>76</td>
+      <td>0,71</td>
+      <td>0,79</td>
+      <td>0,75</td>
+      <td>0,82</td>
+      <td>0,49</td>
+    </tr>
+    <tr>
+      <td>teste em Indiana (SP)</td>
+      <td>média</td>
+      <td>115</td>
+      <td>0,79</td>
+      <td>0,75</td>
+      <td>0,77</td>
+      <td>0,80</td>
+      <td>0,55</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Limitações do método</h2><ul><li>O resultado aponta objetos que podem acumular água (potenciais criadouros); não indica presença de larvas nem de mosquitos.</li><li>Só é detectado o que aparece de cima: objetos sob árvores, telhados, toldos ou dentro de imóveis não são vistos.</li><li>Objetos pequenos têm detecção mais difícil: a 5 cm por pixel um pneu ocupa cerca de 16 pixels, e o recall do modelo para pneus, lonas e lixo é bem menor que para piscinas e caixas d&#x27;água.</li><li>Há falsos positivos, sobretudo objetos claros e redondos em telhados confundidos com caixas d&#x27;água.</li><li>A imagem retrata o dia do voo; a situação no terreno muda (piscinas tratadas, lixo recolhido).</li><li>O modelo foi treinado com ortofotos de poucas cidades; em regiões com padrão construtivo diferente o desempenho pode cair.</li><li>As métricas de validação vêm de um conjunto pequeno; a avaliação final na cidade de teste ainda não foi feita.</li></ul>
+<p style="color:#777;font-size:.85em">Gerado em 30/11/2026 23:17 por aedes-breeding-detection.</p>
+</body></html>
