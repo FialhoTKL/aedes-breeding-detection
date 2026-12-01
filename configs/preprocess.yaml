@@ -1,0 +1,11 @@
+# Fase 1: reamostragem e geração de tiles
+gsd_m: 0.05             # GSD alvo fixo (5 cm/px)
+resampling: lanczos     # cubic ou lanczos
+tile_size: 1024         # mesmo tamanho no treino e na inferência
+overlap: 0.2            # sobreposição entre tiles
+min_valid_fraction: 0.5 # tiles com menos pixels válidos que isso são descartados (nodata/alfa)
+background_tolerance: 6 # pixel de fundo: todas as bandas >= 255-tol (branco) ou <= tol (preto)
+
+# GDAL externo com driver ECW (o do rasterio não lê ECW). Script de ambiente do OSGeo4W/QGIS;
+# a variável de ambiente AEDES_GDAL_ENV tem prioridade. Deixe vazio se gdalwarp estiver no PATH.
+gdal_env_script: C:/Program Files/QGIS 3.34.8/bin/o4w_env.bat

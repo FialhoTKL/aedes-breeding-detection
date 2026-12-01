@@ -1,0 +1,25 @@
+# Fase 8: publicação no Hugging Face (python -m aedes.publish build | upload)
+hf_user: FialhoTKL                    # usuário ou organização no Hugging Face (ou --user na linha de comando)
+model_repo: aedes-breeding-yolo26s
+dataset_repo: aedes-breeding-tiles
+space_repo: aedes-breeding-demo   # exige Hugging Face PRO (Spaces Gradio); não publicado
+github_repo: https://github.com/FialhoTKL/aedes-breeding-detection   # URL do código no GitHub (pipeline completo e demo local)
+out_dir: outputs/hf              # pacotes montados aqui antes do envio (não versionado)
+private: false                   # repositórios públicos
+dataset_license: cc-by-nc-4.0    # uma das ortofotos (Jardim Leonor) é CC BY-NC 4.0
+model_license: agpl-3.0          # pesos derivados do Ultralytics YOLO
+# Pacotes Python do Space (CPU); versões iguais às do ambiente de desenvolvimento
+space_requirements:
+  - --extra-index-url https://download.pytorch.org/whl/cpu
+  - torch==2.11.0
+  - torchvision==0.26.0
+  - ultralytics==8.4.184
+  - rasterio==1.4.4
+  - geopandas==1.2.0
+  - shapely==2.2.0
+  - pyproj==3.7.2
+  - folium==0.20.0
+  - branca==0.8.2
+  - pandas==3.1.0
+  - numpy==2.4.6
+  - pyyaml==6.0.3

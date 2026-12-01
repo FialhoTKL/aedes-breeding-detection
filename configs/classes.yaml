@@ -1,0 +1,3 @@
+# Classes ativas do modelo: subconjunto de data/classes.txt (os IDs não mudam).
+# Os rótulos das outras classes continuam nos arquivos; no treino elas viram fundo.
+active: [pool, water_tank]

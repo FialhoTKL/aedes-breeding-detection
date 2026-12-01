@@ -1,0 +1,17 @@
+# Triagem de qualidade dos tiles: borrão e "derretimento" do ortomosaico (python -m aedes.quality)
+background_tolerance: 6 # igual ao preprocess.yaml: pixels de fundo branco/preto são ignorados
+block_size: 128         # lado do bloco (px) em que as métricas são calculadas
+structure_sigma: 3      # suavização (px) para medir o conteúdo grosseiro do bloco
+min_structure: 12       # bloco com conteúdo: desvio-padrão do cinza suavizado >= isto (0-255)
+smear_detail: 600       # bloco borrado: variância do Laplaciano abaixo disto
+vegetation_exg: 20      # pixel é vegetação se 2G - R - B > isto (igual ao annotation.yaml)
+max_vegetation_share: 0.5 # blocos com mais vegetação que isto não contam no derretimento
+# Exclusão do tile
+# Borrão: mediana E percentil 90 da variância do Laplaciano dos blocos abaixo dos limites
+# (água e plantação são lisas, mas têm algum bloco nítido e passam)
+min_sharpness: 700
+min_detail_p90: 2000
+# Derretimento: fração de blocos com conteúdo (não vegetação) que estão borrados, só em tiles com
+# conteúdo suficiente. Casos moderados entram por revisão visual em data/quality_overrides.csv.
+max_smear_fraction: 0.3
+min_content_blocks: 10

@@ -1,0 +1,12 @@
+# Fase 6: avaliação (python -m aedes.evaluate)
+predict:                    # mesma configuração do val do Ultralytics (mAP precisa de limiar baixo)
+  imgsz: 1024
+  conf: 0.001
+  iou: 0.7
+  max_det: 300
+  half: true
+  device: 0
+  batch: 8
+gsd_bands_cm: [2, 4, 7, 10] # faixas de GSD original: 2-4, 4-7 e 7-10 cm (abaixo de 2 entra na primeira)
+bootstrap: 1000             # reamostragens de tiles para o intervalo de 95% do mAP@50
+seed: 42

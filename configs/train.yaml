@@ -1,0 +1,26 @@
+# Fase 4: treino (python -m aedes.train). Valores iniciais; ajustar só com base na validação.
+# Caminhos relativos são resolvidos a partir da raiz do projeto.
+model: weights/yolo26s.pt   # pesos pré-treinados (COCO); weights/ não é versionado
+data: configs/dataset.yaml
+imgsz: 1024                 # mesmo tamanho do tile
+epochs: 150
+patience: 150               # = epochs: sem parada antecipada; a validação oscila e o ganho vem no close_mosaic (fim do treino)
+batch: 8                    # RTX 4060 Ti 8 GB; reduzir se faltar memória
+device: 0
+seed: 42
+deterministic: false        # true é mais lento; a semente já fixa a amostragem
+project: runs/train
+name: baseline
+exist_ok: false
+plots: true
+
+# Aumentos de dados: imagem nadir com GSD fixo (5 cm)
+fliplr: 0.5
+flipud: 0.5                 # vista de cima: não há "para cima" na imagem
+degrees: 0.0                # rotação livre alarga as caixas; os flips já cobrem a orientação
+scale: 0.25                 # GSD fixo: variação de escala menor que o padrão (0.5)
+mosaic: 1.0
+close_mosaic: 10
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4

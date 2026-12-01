@@ -1,0 +1,8 @@
+# Métricas do modelo de referência, weights/best.pt = runs/train/main_s (python -m aedes.evaluate model):
+# conjunto heldout (blocos sem treino) e teste em Indiana (uma única vez, 30/11/2026). O relatório mostra só
+# as classes ativas (configs/classes.yaml).
+set,weights,weights_sha1,tiles,class,instances,precision,recall,f1,map50,map50_95,map50_ci_low,map50_ci_high
+heldout,weights/best.pt,f2dbf4d84c9d42a7d8b72ce3fcd9ba9e97efd238,423,pool,58,0.8732,0.8621,0.8676,0.9067,0.763,0.8386,0.9614
+heldout,weights/best.pt,f2dbf4d84c9d42a7d8b72ce3fcd9ba9e97efd238,423,water_tank,226,0.7435,0.7694,0.7562,0.7771,0.5275,0.701,0.8402
+test,weights/best.pt,f2dbf4d84c9d42a7d8b72ce3fcd9ba9e97efd238,300,pool,39,0.8596,0.7179,0.7824,0.7899,0.6025,0.6717,0.8918
+test,weights/best.pt,f2dbf4d84c9d42a7d8b72ce3fcd9ba9e97efd238,300,water_tank,76,0.7131,0.7895,0.7493,0.8168,0.492,0.7357,0.8897

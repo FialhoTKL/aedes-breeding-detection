@@ -1,0 +1,20 @@
+raster_file,city,site,flight_date,gsd_original_cm,crs,sensor,area_km2,source,license,split
+ORTO_AREA_01_MKM.ecw,barreiras,a01,,3.10,EPSG:31983,,2.010,própria,sem restrições de uso,
+ORTO_AREA_02_MKM.ecw,barreiras,a02,,3.09,EPSG:31983,,1.763,própria,sem restrições de uso,
+ORTO_AREA_07_MKM.ecw,barreiras,a07,,3.31,EPSG:31983,,0.600,própria,sem restrições de uso,
+ORTO_AREA_08_MKM.ecw,barreiras,a08,,3.43,EPSG:31983,,2.197,própria,sem restrições de uso,
+ORTO_ÁREA_D4.tif,barreiras,d4,,3.43,EPSG:31983,,0.229,própria,sem restrições de uso,
+ORTO_D5.ecw,barreiras,d5,,3.87,EPSG:31983,,0.323,própria,sem restrições de uso,
+ORTO_D6.ecw,barreiras,d6,,3.00,EPSG:31983,,0.293,própria,sem restrições de uso,
+Orto_PP.tif,prudente,pp,,3.27,EPSG:4326,,0.166,própria,sem restrições de uso,
+Orto_ParoquiaPP.tif,prudente,paroquia,,3.30,EPSG:4326,,0.076,própria,sem restrições de uso,
+orto_Machado.tif,alvares-machado,geral,,3.04,EPSG:4326,,0.143,própria,sem restrições de uso,
+Orto_Igreja.tif,alvares-machado,igreja,,3.05,EPSG:31982,,0.023,própria,sem restrições de uso,
+Corrego_Lava-Pes.tif,corrego-lava-pes,geral,2015-06-30,5.35,EPSG:31982,Swinglet CAM / Canon IXUS 220HS,0.220,https://api.openaerialmap.org/meta/5dbb34e205580100062e0213 (Lapig/UFG),CC BY 4.0,
+Jardim_Leonor.tif,jardim-leonor,geral,2026-01-02,1.96,EPSG:32723,DJI Mini 2 SE,0.172,https://api.openaerialmap.org/meta/697b94dbf8b85d5e9b3c413e (Iron Drones),CC BY-NC 4.0,
+Londrina_JK.tif,londrina,jk,2023-01-15,3.88,EPSG:32722,DJI FC7303,0.192,https://api.openaerialmap.org/meta/63c6df91ad12fd0005733d6c (André Ayres Martinez),CC BY 4.0,
+Morada_Nova.tif,morada-nova,geral,2022-01-29,3.05,EPSG:31982,DJI Phantom 4 Advanced,0.077,https://api.openaerialmap.org/meta/6a7f436fda08cdce4034f31d (Paulo Rafael Alves),CC BY 4.0,
+Rio_Claro.tif,rio-claro,geral,2019-06-20,3.94,EPSG:31983,RGB,0.242,https://api.openaerialmap.org/meta/5e95fbd57b6533000663b235 (99GEO Tecnologia),CC BY 4.0,
+Suryabinayak.tif,suryabinayak,geral,,4.38,EPSG:32645,RGB,6.630,https://api.openaerialmap.org/meta/6ae9fcc688ca8f95682d46bb (Gokul Bhandari / Geo Service Nepal),CC BY 4.0,
+Indiana_ortofoto_4cm_RGB-001.tif,indiana,geral,,4.87,EPSG:31982,,3.616,mosaico acadêmico,não disponibilizado (só avaliação),test
+roboflow:aero-txf1a/caixas-e-piscinas/1,publico,caixas-e-piscinas,,7.9,,drone,,https://universe.roboflow.com/aero-txf1a/caixas-e-piscinas/dataset/1 (Aero),CC BY 4.0,public

@@ -1,0 +1,23 @@
+# Fase 5: algoritmo de inferência (python -m aedes.inference)
+# GSD, reamostragem e tolerância de fundo vêm de configs/preprocess.yaml (mesmo pré-processamento do treino)
+model: weights/best.pt      # modelo de referência (cópia de runs/train/main_s); weights/ não é versionado
+tile_size: 1024             # janela = tamanho do tile de treino
+overlap: 0.2
+min_valid_fraction: 0.02    # janelas quase sem imagem (nodata, alfa, borda) são puladas; bem abaixo do treino (0.5) para não perder bordas
+conf: 0.3
+batch_size: 8
+half: true                  # FP16 na GPU (ignorado em CPU)
+device: 0
+
+# Fusão global entre janelas
+iou: 0.5                    # mesma classe: NMS por IoU (também usado dentro de cada janela)
+ios: 0.7                    # mesma classe, janelas diferentes: objeto cortado na borda (interseção / caixa menor); funde na união
+cross_class_iou: 0.7        # classes diferentes: mesmo objeto rotulado diferente por duas janelas
+
+# SAHI (opcional, --sahi): fatias dentro de cada janela, ampliadas para o tamanho de entrada do modelo
+sahi: false
+sahi_slice: 512
+sahi_overlap: 0.2
+
+preview_max_side: 4096      # lado máximo da imagem anotada (leitura reduzida do raster)
+out_crs: EPSG:4326

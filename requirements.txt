@@ -1,0 +1,29 @@
+# Python 3.11. PyTorch com CUDA 12.8; para CPU use https://download.pytorch.org/whl/cpu
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Deep learning
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+ultralytics==8.4.184
+sahi==0.12.8
+
+# Geoespacial (rasterio traz GDAL 3.10.3 embutido)
+rasterio==1.4.4
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.7.2
+
+# Dados e imagens
+numpy==2.4.6
+pandas==3.1.0
+pillow==12.3.0
+opencv-python==5.0.0.93
+pyyaml==6.0.3
+
+# Mapa de ocorrências e demo
+folium==0.20.0
+gradio==6.30.0
+
+# Desenvolvimento
+pytest==9.1.1
+ipykernel==7.4.0
