@@ -1,0 +1,15 @@
+# Dataset YOLO. Listas de tiles por conjunto em data/splits/ (python -m aedes.splits).
+# Indiana (split = test no metadata.csv) fica só em teste; nunca entra em train/val.
+# Sem `path`: o Ultralytics resolve os caminhos a partir da pasta deste YAML (um `path` relativo
+# seria resolvido contra o datasets_dir global do Ultralytics). Listas geradas por aedes.splits.
+train: ../data/splits/train.txt
+val: ../data/splits/val.txt
+test: ../data/splits/test.txt
+
+# Mesma ordem de data/classes.txt (verificado em tests/test_classes.py)
+names:
+  0: pool
+  1: tire
+  2: water_tank
+  3: tarp
+  4: trash

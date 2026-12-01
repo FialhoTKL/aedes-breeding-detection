@@ -1,0 +1,51 @@
+# Ambiente
+.venv/
+.venv-labelimg/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Dados pesados (nunca versionar)
+data/raw/*
+data/resampled/*
+data/tiles/*
+!data/raw/.gitkeep
+!data/resampled/.gitkeep
+!data/tiles/.gitkeep
+*.tif
+*.tiff
+*.vrt
+*.ecw
+*.jp2
+
+# Pesos de modelos
+weights/*
+!weights/.gitkeep
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Resultados de execução
+outputs/*
+!outputs/.gitkeep
+
+# Testes com recortes pequenos ficam em tests/fixtures (gerados em tempo de execução)
+
+# Configuração local do Claude Code (servidor de pré-visualização etc.)
+.claude/
+
+# Datasets públicos baixados (imagens e rótulos de terceiros; licenças em data/metadata.csv)
+data/public/
+
+# exemplo da demo (recorte de ortofoto; vai só para o Spaces)
+app/examples/
+
+# listas locais (não publicadas)
+data/excluded_rasters.txt
+data/excluded_tiles_raster.csv

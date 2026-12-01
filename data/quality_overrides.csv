@@ -1,0 +1,13 @@
+tile,action,comment
+londrina-jk_00000000_x9828_y8190.png,exclude,derretimento de prédios (revisão visual)
+londrina-jk_00000000_x8190_y1638.png,exclude,derretimento de prédios (revisão visual)
+londrina-jk_00000000_x9009_y2457.png,exclude,derretimento de prédio alto (revisão visual)
+londrina-jk_00000000_x11100_y6552.png,exclude,derretimento de prédio alto (revisão visual)
+londrina-jk_00000000_x11100_y7371.png,exclude,derretimento de prédios (revisão visual)
+londrina-jk_00000000_x1638_y4914.png,exclude,metade inferior derretida (revisão visual)
+suryabinayak-geral_00000000_x1638_y20475.png,exclude,prédios derretidos (revisão visual)
+suryabinayak-geral_00000000_x31941_y3276.png,exclude,borda esticada e prédios derretidos (revisão visual)
+suryabinayak-geral_00000000_x48321_y64701.png,keep,plantação nítida com lona azul; falso positivo de derretimento
+indiana-geral_00000000_x15561_y20475.png,keep,galpão urbano nítido (falso positivo de derretimento)
+indiana-geral_00000000_x5733_y8190.png,keep,mata ciliar e rio nítidos
+indiana-geral_00000000_x26208_y26208.png,keep,eucaliptal nítido

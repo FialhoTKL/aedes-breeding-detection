@@ -1,0 +1,10 @@
+# Fase 4: divisão em treino, validação e teste (python -m aedes.splits)
+# Teste = cidade com split = test no metadata.csv (Indiana); nunca entra em treino nem validação.
+block_size_px: 4096                # lado do bloco espacial no raster de 5 cm (4096 px = 204,8 m)
+val_fraction: 0.2                  # fração das instâncias de cada raster que vai para a validação
+min_blocks_for_val: 3              # raster com menos blocos rotulados fica todo no treino
+max_train_negative_fraction: 0.2   # no treino, no máximo 20% dos tiles sem objetos (val e teste mantêm todos)
+seed: 42
+max_overshoot: 1.5                 # bloco que levaria a validação além de 1,5x a meta do raster é pulado
+n_trials: 300                      # sementes testadas (seed, seed+1, ...); fica a de menor custo
+unused_weight: 1.0                 # peso das instâncias perdidas por sobreposição com a validação no custo

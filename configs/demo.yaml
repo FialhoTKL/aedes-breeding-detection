@@ -1,0 +1,16 @@
+# Fase 8: limites da demo Gradio no Hugging Face Spaces (plano gratuito: 2 vCPU, sem GPU)
+# Medição local com 2 threads de CPU (evaluate pipeline, 30/11/2026): 151 s/km² sem SAHI e ~1.500 s/km² com
+# SAHI; a vCPU do Spaces tende a ser mais lenta que um núcleo de desktop, então conte com ~1,5-2x isso.
+
+device: cpu
+sahi: false                 # com SAHI ficaria ~10x mais lento; a opção não aparece na demo
+max_area_km2: 0.25          # extensão do raster (largura x altura x GSD², inclui bordas sem dados); ~1-2 min
+max_file_mb: 500            # upload; GeoTIFF comprimido (JPEG) de um bairro tem dezenas a centenas de MB
+accepted_formats: [.tif, .tiff]   # GeoTIFF com CRS e transform; ECW não é lido pelo rasterio
+concurrency: 1              # uma execução por vez: duas dividiriam as mesmas 2 vCPU
+outputs:                    # o que o usuário recebe
+  occurrence_map: true      # mapa de ocorrências agregado (hexágonos de 100 m), sem pontos individuais
+  report: true              # relatório HTML em português, com as limitações do método
+  detections: true          # GeoJSON e CSV das detecções da imagem que o próprio usuário enviou
+model: weights/best.pt      # no Spaces, o arquivo vai junto do app
+example: presidente_prudente.tif   # app/examples/ (não versionado): recorte de Orto_PP, produção própria

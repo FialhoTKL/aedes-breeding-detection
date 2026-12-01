@@ -1,0 +1,24 @@
+# Fase 3: datasets públicos (python -m aedes.public_data --name <dataset>)
+# Os arquivos baixados ficam em data/public/ (não versionado); a licença de cada um vai para data/metadata.csv.
+tile_size: 1024             # mesmo tamanho dos tiles do projeto
+scale_tolerance: 0.05       # se a imagem reescalada ficar a menos de 5% do tile, vira exatamente 1024 px
+resampling: lanczos         # interpolação ao reescalar (cv2)
+
+datasets:
+  caixas_e_piscinas:
+    source: data/public/caixas_e_piscinas        # export YOLO do Roboflow (train/valid/test)
+    url: https://universe.roboflow.com/aero-txf1a/caixas-e-piscinas/dataset/1
+    author: Aero (Roboflow Universe)
+    license: CC BY 4.0
+    # "Caixa" do dataset segue outro critério (marca só algumas caixas, aparentemente as destampadas, e
+    # deixa as fechadas sem rótulo; nosso guia anota todas): os rótulos "Caixa" são descartados e as
+    # caixas d'água são preenchidas com pseudo-rótulos do modelo de referência. "Piscina" bate com o guia.
+    class_map: {Piscina: pool}
+    # GSD desconhecido (sem georreferência): escala estimada pelo lado mediano dos rótulos "Caixa"
+    # (objetos de caixa d'água), igualado ao das caixas d'água anotadas nos nossos tiles a 5 cm
+    scale_reference: {public: Caixa, project: water_tank}
+    pseudo_label:
+      classes: [water_tank]
+      model: runs/train/baseline/weights/best.pt   # pseudo-rótulos gerados com o baseline
+      conf: 0.5              # só detecções confiantes; nos nossos tiles ~23% delas não têm rótulo
+      min_iou_free: 0.3      # não cria pseudo-rótulo sobre um rótulo humano existente

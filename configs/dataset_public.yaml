@@ -1,0 +1,13 @@
+# Dataset de treino com os dados públicos (Fase 3): nossos tiles + caixas_e_piscinas (só no treino).
+# Validação e teste continuam só com os nossos ortomosaicos.
+train:
+  - ../data/splits/train.txt
+  - ../data/public/caixas_e_piscinas_train.txt
+val: ../data/splits/val.txt
+test: ../data/splits/test.txt
+names:
+  0: pool
+  1: tire
+  2: water_tank
+  3: tarp
+  4: trash

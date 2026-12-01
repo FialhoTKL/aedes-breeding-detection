@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aedes"
+version = "0.1.0"
+description = "Detecção de potenciais criadouros do Aedes aegypti em ortomosaicos de drone com YOLO"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+authors = [{ name = "Rafael de Campos Fialho" }]
+requires-python = ">=3.11,<3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: testes que exigem CUDA"]

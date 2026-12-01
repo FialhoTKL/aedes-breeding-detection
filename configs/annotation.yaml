@@ -1,0 +1,19 @@
+# Fase 2: amostragem de tiles para anotação
+batch_size: 300         # tiles por lote
+min_per_site: 15        # mínimo por área (cidade-site), limitado ao que existe
+seed: 42
+# Peso de amostragem = base_weight + fração de pixels não vegetação (prioriza áreas construídas)
+base_weight: 0.2
+vegetation_exg: 20      # pixel é vegetação se 2G - R - B > este valor (0-255)
+score_size: 128         # lado da miniatura usada para calcular o escore
+
+# Pré-anotação (annotations prelabel): caixas do modelo gravadas no lote para corrigir no LabelImg
+prelabel:
+  model: runs/train/baseline/weights/best.pt
+  conf: 0.25            # abaixo do limiar de inferência: apagar caixa errada é mais rápido que desenhar
+  iou: 0.5
+  agnostic_nms: true    # uma caixa por objeto mesmo quando o modelo hesita entre classes (pneu x caixa d'água)
+  imgsz: 1024
+  batch: 8
+  half: true
+  device: 0

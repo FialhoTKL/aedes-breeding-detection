@@ -1,0 +1,22 @@
+# Fase 7: relatório e mapa de ocorrências (python -m aedes.report)
+# Agregação: quadras de um arquivo (--blocks, ex.: cadastro municipal) ou, sem ele, grade regular
+cell_shape: hexagon         # hexagon (hexágonos regulares) ou square
+cell_size_m: 100            # lado do hexágono (ou do quadrado), em metros; hexágono de 100 m de lado = 2,6 ha
+block_id_field: null        # coluna com o identificador da quadra no arquivo; null = número sequencial
+footprint_max_side: 2048    # resolução da leitura reduzida usada para medir a área mapeada
+footprint_simplify_m: 2.0   # simplificação do contorno da área mapeada
+
+# Nomes das classes em português (relatório e mapa)
+class_labels:
+  pool: piscina
+  tire: pneu
+  water_tank: caixa d'água ou tambor
+  tarp: lona
+  trash: lixo ou recipiente descartado
+
+# Métricas do modelo de referência em imagens fora do treino (contexto no relatório); null para omitir.
+# O relatório mostra só as classes ativas e a média delas; avisa se o modelo da execução for outro.
+model_metrics_csv: configs/model_metrics.csv
+model_metrics_sets:          # nome de cada conjunto no relatório
+  heldout: fora do treino (cidades de treino)
+  test: teste em Indiana (SP)
