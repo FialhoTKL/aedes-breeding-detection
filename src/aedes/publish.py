@@ -144,8 +144,9 @@ SHA-1 dos pesos: `{weights_sha1}`.
 
 ## Limitações
 
-- Só objetos visíveis de cima: caixas tampadas ou sob telhado e recipientes pequenos (pneus, lixo) não são
-  detectados.
+- Só objetos visíveis de cima: caixas sob telhado e recipientes pequenos (pneus, lixo) não são detectados.
+- Caixas d'água são detectadas com ou sem tampa: a 5 cm/pixel nem sempre dá para ver a tampa, então uma
+  detecção não quer dizer que a caixa esteja aberta.
 - Desempenho medido em poucas cidades; outras regiões, épocas e câmeras podem ter resultado diferente.
 - Imagens com GSD muito diferente de 5 cm precisam ser reamostradas (o pipeline faz isso).
 
